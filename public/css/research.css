@@ -1,0 +1,226 @@
+/********************************
+    GRILLE DES PUBLICATIONS
+*********************************/
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.research-card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.research-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* Bouton d'ouverture du PDF */
+
+.research-link {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: #171717;
+    text-align: left;
+    cursor: pointer;
+}
+
+/********************************
+    COUVERTURE
+*********************************/
+
+.research-cover {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 20px;
+    background: #fff;
+}
+
+.research-cover-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+}
+
+.research-cover-author {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #111;
+}
+
+.research-cover-title {
+    width: 100%;
+    margin: 0;
+    font-family: "Clear", sans-serif;
+    font-size: clamp(18px, 1.5vw, 28px);
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    text-align: left;
+    text-transform: uppercase;
+    color: #111;
+    overflow-wrap: anywhere;
+}
+
+/********************************
+    INFORMATIONS
+*********************************/
+
+.research-card-info {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.research-card-info h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.research-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+/********************************
+    MODALE PDF
+*********************************/
+
+.pdf-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.pdf-modal.active {
+    display: flex;
+}
+
+.pdf-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.pdf-modal-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1100px;
+    height: 90vh;
+    background: #fff;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.pdf-modal-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    height: 55px;
+    min-height: 55px;
+    padding: 0 20px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+}
+
+#pdf-modal-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pdf-modal-close {
+    border: none;
+    background: transparent;
+    color: #111;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pdf-modal-close:hover {
+    opacity: 0.5;
+}
+
+#pdf-viewer {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #f5f5f5;
+}
+
+/********************************
+    RESPONSIVE
+*********************************/
+
+/* Tablettes */
+@media screen and (max-width: 1024px) {
+    .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Mobiles */
+@media screen and (max-width: 600px) {
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    .research-cover {
+        padding: 20px;
+    }
+
+    .research-cover-title {
+        font-size: 28px;
+    }
+
+    .pdf-modal {
+        padding: 8px;
+    }
+
+    .pdf-modal-content {
+        height: 95vh;
+    }
+
+    .pdf-modal-header {
+        padding: 0 12px;
+    }
+}

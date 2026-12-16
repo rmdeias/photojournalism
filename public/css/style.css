@@ -12,6 +12,7 @@ body {
     font-family: "Clear", "sans-serif";
     text-align: center;
     margin: auto;
+    background-color: black;
 }
 
 header nav a {
@@ -22,20 +23,24 @@ header nav a {
 
 h1 {
     font-size: 30px;
+
 }
 
 h2 {
     font-size: 20px;
+
 }
 
 h1, h2 {
     font-weight: normal;
     margin-top: 0;
+    color: white;
 }
 
 a {
     text-decoration: none;
-    color: rgb(0, 0, 0);
+    color: white;
+
 }
 
 ul {
@@ -77,9 +82,6 @@ ul {
     margin-bottom: 5px;
 }
 
-/*****************************************
-* COMMISSIONED/STILL LIFE/FASHION/PERSONAL
-*****************************************/
 .hide {
     display: none;
 }
@@ -109,200 +111,6 @@ ul {
     transform: scale(1.03);
 }
 
-/*****************************************
-* CONTACT
-*****************************************/
-.contact nav {
-    display: flex;
-    flex-direction: column;
-}
-
-.contact nav a {
-    display: flex;
-    flex-direction: column;
-    margin: 10px;
-}
-
-.contact nav i {
-    font-size: 30px;
-    margin: 10px;
-}
-
-.contact {
-    display: none;
-}
-
-.error404 {
-    width: 300px;
-}
-
-/********************************
-* FOOTER PAGE CLIENT
-*********************************/
-.footer_pages, .footer_pages a {
-    color: rgb(255, 255, 255);
-}
-
-.footer_pages {
-    background-color: black;
-    padding: 15px;
-}
-
-.footer_pages p:first-of-type {
-    font-size: 20px;
-    margin: 0;
-}
-
-.footer_pages p:nth-child(2) {
-    font-size: 10px;
-}
-
-.footer_pages a {
-    display: flex;
-    flex-direction: column;
-    font-size: 15px;
-}
-
-.footer_pages i {
-    margin: 10px;
-    font-size: 20px;
-}
-
-/********************************
-* ADMIN
-*********************************/
-/********************************
-* Gestion
-*********************************/
-.header_admin a:hover, .login_deconnection p, .main_admin a:hover, .update, .delete {
-    color: rgb(255, 255, 255);
-}
-
-.header_admin .gestion, .ajout, .update {
-    background-color: rgb(173, 216, 230);
-}
-
-.header_admin .gestion, .login_deconnection p {
-    margin: 0;
-}
-
-.accueil {
-    background-color: rgb(251, 170, 78);
-}
-
-.login_deconnection {
-    text-align: right;
-    padding: 15px;
-}
-
-.login_deconnection a {
-    font-size: 12px;
-    color: rgb(220, 20, 60);
-}
-
-.header_admin nav {
-    display: flex;
-    flex-direction: column;
-}
-
-.header_admin nav a {
-    margin: 10px;
-}
-
-.header_admin .gestion {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    padding: 5px;
-}
-
-.main_admin .container {
-    padding: 10px;
-}
-
-.miniPhoto {
-    width: 150px;
-}
-
-.button {
-    padding: 10px;
-    border-radius: 10px;
-    display: inline-block;
-    margin: 10px;
-}
-
-.delete {
-    background-color: rgb(255, 0, 0);
-}
-
-/***************** TABLES ***************/
-table {
-    display: none;
-}
-
-th {
-    background-color: rgb(171, 169, 169);
-    color: white;
-}
-
-tr:nth-of-type(even) td, tr:nth-of-type(odd) td {
-    color: rgb(0, 0, 0);
-    padding: 20px;
-    height: 270px;
-}
-
-tr:nth-of-type(even) td {
-    background-color: rgba(255, 78, 78, 0.4);
-}
-
-tr:nth-of-type(odd) td {
-    background-color: rgba(255, 78, 78, 0.2);
-}
-
-/*********** FORMS ***********/
-form {
-    margin-bottom: 110px;
-    margin-top: 110px;
-    max-width: 1200px;
-}
-
-form legend {
-    padding: 10px;
-    text-align: left;
-}
-
-form li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-form label {
-    margin-top: 15px;
-}
-
-form input {
-    width: 130px;
-    margin-bottom: 20px;
-}
-
-form input, form select {
-    font-size: 15px;
-}
-
-::placeholder {
-    color: rgb(255, 255, 255);
-}
-
-/*********** FOOTER ADMIN ***********/
-.footer_admin {
-    text-align: left
-}
-
-.footer_admin a {
-    margin: 15px;
-
-}
 
 /********************************
 * RESPONSIVE
@@ -341,7 +149,6 @@ form input, form select {
         height: 502px;
     }
 
-    /********* COMMISSIONED/STILL LIFE/FASHION/PERSONAL ***********/
     .menu-categorie article a img {
         width: 250px;
     }
@@ -368,7 +175,6 @@ form input, form select {
         display: none;
     }
 
-    /********* COMMISSIONED/STILL LIFE/FASHION/PERSONAL ***********/
     .menu-categorie .container-categorie {
         display: flex;
         flex-wrap: wrap;
@@ -469,7 +275,7 @@ form input, form select {
 }
 
 @media screen and (min-width: 1640px) {
-    /********* COMMISSIONED/STILL LIFE/FASHION/PERSONAL ***********/
+
     .menu-categorie article a img {
         width: 350px;
     }

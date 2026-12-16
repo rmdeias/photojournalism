@@ -1,0 +1,183 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Academic Research - Inès Rouaz{% endblock %}
+
+{% block description %}
+    Research, publications and photographic documentary projects by Inès Rouaz.
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/research.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <section class="research-page">
+
+        <header class="research-intro">
+            <span class="research-eyebrow">PUBLICATIONS & DOCUMENTATION</span>
+
+            <h1>Academic Research</h1>
+
+            <p>
+                A collection of research projects, publications and documentary
+                works exploring social, cultural and contemporary subjects.
+            </p>
+
+            <div class="research-count">
+                <span>{{ researches|length }}</span>
+                <span>PUBLICATIONS</span>
+            </div>
+        </header>
+
+        <section class="research-content">
+
+
+            {% if researches is not empty %}
+
+                <div class="research-grid">
+
+                    {% for research in researches %}
+
+                        <article class="research-card">
+
+                            <button
+                                type="button"
+                                class="research-link"
+                                data-pdf="{{ asset('uploads/research/' ~ research.document) }}"
+                                data-title="{{ research.title }}"
+                            >
+
+                                <div class="research-cover">
+                                    <div class="research-cover-inner">
+                        <span class="research-cover-author">
+                            INÈS ROUAZ
+                        </span>
+
+                                        <h2 class="research-cover-title">
+                                            {{ research.title|upper }}
+                                        </h2>
+                                    </div>
+                                </div>
+
+
+                            </button>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="research-empty">
+                    <i class="far fa-file-pdf"></i>
+                    <p>No publications available yet.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </section>
+
+
+    {# MODALE PDF #}
+    <div id="pdf-modal" class="pdf-modal" aria-hidden="true">
+
+        <div class="pdf-modal-overlay"></div>
+
+        <div class="pdf-modal-content" role="dialog" aria-modal="true" aria-label="Lecture du document PDF">
+
+            <div class="pdf-modal-header">
+                <span id="pdf-modal-title">Document</span>
+
+                <button
+                    type="button"
+                    id="pdf-modal-close"
+                    class="pdf-modal-close"
+                    aria-label="Fermer le document"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <iframe
+                id="pdf-viewer"
+                src=""
+                title="Lecteur PDF"
+            ></iframe>
+
+        </div>
+
+    </div>
+
+
+    {% block javascripts %}
+        {{ parent() }}
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+
+                const modal = document.getElementById('pdf-modal');
+                const viewer = document.getElementById('pdf-viewer');
+                const modalTitle = document.getElementById('pdf-modal-title');
+                const closeButton = document.getElementById('pdf-modal-close');
+                const overlay = modal.querySelector('.pdf-modal-overlay');
+
+                const openButtons = document.querySelectorAll('.research-link');
+
+                // OUVRIR LE PDF
+                openButtons.forEach(button => {
+
+                    button.addEventListener('click', () => {
+
+                        const pdfUrl = button.dataset.pdf;
+                        const title = button.dataset.title;
+
+                        viewer.src = pdfUrl;
+                        modalTitle.textContent = title;
+
+                        modal.classList.add('active');
+                        modal.setAttribute('aria-hidden', 'false');
+
+                        document.body.style.overflow = 'hidden';
+
+                        closeButton.focus();
+                    });
+
+                });
+
+                // FERMER LA MODALE
+                function closeModal() {
+
+                    modal.classList.remove('active');
+                    modal.setAttribute('aria-hidden', 'true');
+
+                    viewer.src = '';
+
+                    document.body.style.overflow = '';
+
+                }
+
+                closeButton.addEventListener('click', closeModal);
+                overlay.addEventListener('click', closeModal);
+
+                // FERMETURE AVEC ESCAPE
+                document.addEventListener('keydown', event => {
+
+                    if (event.key === 'Escape' && modal.classList.contains('active')) {
+                        closeModal();
+                    }
+
+                });
+
+            });
+        </script>
+    {% endblock %}
+
+
+
+{% endblock %}
