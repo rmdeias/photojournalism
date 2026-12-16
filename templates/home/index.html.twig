@@ -1,79 +1,118 @@
+
 {% extends 'base.html.twig' %}
 
-{% block stylesheets %}
-    {{ parent() }}
-    <style>
-        .logo-backs2 { display: none !important; }
-    </style>
-{% endblock %}
-
 {% block body %}
-    <section id="carousel-categorie"></section>
 
+    <main>
+        <div class="container">
 
+            {# Zone dans laquelle le carrousel sera injecté #}
+            <section id="carousel-categorie"></section>
 
-    <section class="menu-categorie">
-        <div class="container-categorie">
-            {# for campaign in campaigns #}
-                <article class="scale-article">
-                    <a href="" title="">
-                        <img class="selection-categorie" src="" alt="Campaign: ">
+            {# Liste des campagnes #}
+            <section class="menu-categorie">
+                <div class="container-categorie">
 
-                    </a>
-                </article>
-            {# endfor #}
+                    {% for campaign in campaigns %}
+                        <article class="scale-article">
+
+                            <a href="#"
+                               class="campaign-cover"
+                               data-campaign="{{ campaign.id }}"
+                               title="{{ campaign }}">
+
+                                <img
+                                    class="selection-categorie"
+                                    src="{{ asset('uploads/themes/' ~ campaign.cover) }}"
+                                    alt="{{ campaign }}"
+                                    loading="lazy"
+                                >
+
+                                {{ campaign }}
+                            </a>
+
+                        </article>
+                    {% endfor %}
+
+                </div>
+            </section>
+
         </div>
-    </section>
+    </main>
 
-    <iframe src="https://heyzine.com/flip-book/41ff38f9f6.html"
-            width="100%" height="600" frameborder="0" allowfullscreen></iframe>
+    {# Modèles des carrousels : un par campagne #}
+    {% for campaign in campaigns %}
+
+        {% set photos = photosByCampaign[campaign.id] ?? [] %}
+
+        <template id="carousel-template-{{ campaign.id }}">
+
+            <ul class="carousel">
+
+                {% for photo in photos %}
+                    <li>
+                        <img
+                            class="item"
+                            src="{{ asset('uploads/photos/' ~ photo.illustration) }}"
+                            alt="Photographie de la campagne {{ campaign }}"
+                            loading="lazy"
+                        >
+                    </li>
+                {% endfor %}
+
+            </ul>
+
+        </template>
+
+    {% endfor %}
+
 {% endblock %}
 
 {% block javascripts %}
     {{ parent() }}
+
     <script>
-        document.querySelectorAll('.scale-article').forEach((article) => {
-            article.addEventListener('click', async (event) => {
-                event.preventDefault();
+        document.addEventListener('DOMContentLoaded', () => {
 
-                const imgElement = article.querySelector('img');
-                if (!imgElement) return;
+            const covers = document.querySelectorAll('.campaign-cover');
+            const carouselContainer = document.querySelector('#carousel-categorie');
 
-                const folderName = imgElement.getAttribute('src').split('/').slice(-2, -1)[0];
+            covers.forEach((cover) => {
 
-                try {
-                    const response = await fetch('{{ asset('images/images.json') }}');
-                    if (!response.ok) {
-                        throw new Error('Impossible de charger le fichier JSON');
-                    }
+                cover.addEventListener('click', (event) => {
 
-                    const data = await response.json();
-                    const imageList = data[folderName] || [];
-                    if (imageList.length === 0) {
-                        console.log('Aucune image trouvée pour ce dossier.');
+                    event.preventDefault();
+
+                    const campaignId = cover.dataset.campaign;
+
+                    // Récupération du modèle correspondant à la campagne
+                    const template = document.querySelector(
+                        `#carousel-template-${campaignId}`
+                    );
+
+                    if (!template) {
                         return;
                     }
 
-                    let carousel = document.querySelector('.carousel');
-                    if (!carousel) {
-                        carousel = document.createElement('ul');
-                        carousel.classList.add('carousel');
-                        document.querySelector('#carousel-categorie').appendChild(carousel);
-                    }
-                    carousel.innerHTML = '';
+                    // Suppression de l'ancien carrousel
+                    carouselContainer.innerHTML = '';
 
-                    imageList.forEach((image) => {
-                        const li = document.createElement('li');
-                        const img = document.createElement('img');
-                        img.classList.add('item');
-                        img.setAttribute('src', `{{ asset('images/campaigns/') }}${folderName}/${image}`);
-                        li.appendChild(img);
-                        carousel.appendChild(li);
-                    });
-                } catch (error) {
-                    console.error('Erreur:', error);
-                }
+                    // Insertion du nouveau carrousel
+                    carouselContainer.appendChild(
+                        template.content.cloneNode(true)
+                    );
+
+                    // Retour au début du carrousel
+                    const carousel = carouselContainer.querySelector('.carousel');
+
+                    if (carousel) {
+                        carousel.scrollLeft = 0;
+                    }
+
+                });
+
             });
+
         });
     </script>
 {% endblock %}
