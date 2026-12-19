@@ -24,7 +24,7 @@ class ThemePhoto
     /**
      * @var Collection<int, PhotoJournalism>
      */
-    #[ORM\OneToMany(targetEntity: PhotoJournalism::class, mappedBy: 'themePhoto', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: PhotoJournalism::class, mappedBy: 'themePhoto',cascade: ['remove'], orphanRemoval: true)]
     private Collection $photo;
 
     public function __construct()
