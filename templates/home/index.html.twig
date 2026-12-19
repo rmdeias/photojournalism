@@ -47,20 +47,34 @@
 
         <template id="carousel-template-{{ campaign.id }}">
 
-            <ul class="carousel">
+            <div class="carousel-wrapper">
 
-                {% for photo in photos %}
-                    <li>
-                        <img
-                            class="item"
-                            src="{{ asset('uploads/photos/' ~ photo.illustration) }}"
-                            alt="Photographie de la campagne {{ campaign }}"
-                            loading="lazy"
-                        >
-                    </li>
-                {% endfor %}
+                <button class="carousel-arrow carousel-prev" aria-label="Photos précédentes">
+                    &#10094;
+                </button>
 
-            </ul>
+                <ul class="carousel">
+                    {% for photo in photos %}
+                        <li>
+                            <img
+                                class="item"
+                                src="{{ asset('uploads/photos/' ~ photo.illustration) }}"
+                                alt="Photographie de la campagne {{ campaign }}"
+                                loading="lazy"
+                            >
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <button class="carousel-arrow carousel-next" aria-label="Photos suivantes">
+                    &#10095;
+                </button>
+
+                <div class="carousel-progress">
+                    <div class="carousel-progress-bar"></div>
+                </div>
+
+            </div>
 
         </template>
 
@@ -77,6 +91,8 @@
             const covers = document.querySelectorAll('.campaign-cover');
             const carouselContainer = document.querySelector('#carousel-categorie');
 
+            let activeCampaign = null;
+
             covers.forEach((cover) => {
 
                 cover.addEventListener('click', (event) => {
@@ -85,7 +101,13 @@
 
                     const campaignId = cover.dataset.campaign;
 
-                    // Récupération du modèle correspondant à la campagne
+                    // Fermer le carrousel actif
+                    if (activeCampaign === campaignId) {
+                        carouselContainer.innerHTML = '';
+                        activeCampaign = null;
+                        return;
+                    }
+
                     const template = document.querySelector(
                         `#carousel-template-${campaignId}`
                     );
@@ -94,20 +116,67 @@
                         return;
                     }
 
-                    // Suppression de l'ancien carrousel
+                    // Insérer le nouveau carrousel
                     carouselContainer.innerHTML = '';
+                    carouselContainer.appendChild(template.content.cloneNode(true));
 
-                    // Insertion du nouveau carrousel
-                    carouselContainer.appendChild(
-                        template.content.cloneNode(true)
-                    );
+                    activeCampaign = campaignId;
 
-                    // Retour au début du carrousel
-                    const carousel = carouselContainer.querySelector('.carousel');
+                    const wrapper = carouselContainer.querySelector('.carousel-wrapper');
+                    const carousel = wrapper.querySelector('.carousel');
+                    const previous = wrapper.querySelector('.carousel-prev');
+                    const next = wrapper.querySelector('.carousel-next');
+                    const progressBar = wrapper.querySelector('.carousel-progress-bar');
 
-                    if (carousel) {
-                        carousel.scrollLeft = 0;
-                    }
+                    // Mise à jour des flèches et de la progression
+                    const updateCarousel = () => {
+
+                        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+
+                        if (maxScroll <= 0) {
+                            previous.disabled = true;
+                            next.disabled = true;
+                            progressBar.style.width = '100%';
+                            return;
+                        }
+
+                        previous.disabled = carousel.scrollLeft <= 1;
+                        next.disabled = carousel.scrollLeft >= maxScroll - 1;
+
+                        const progress = (carousel.scrollLeft / maxScroll) * 100;
+
+                        progressBar.style.width = `${progress}%`;
+                    };
+
+                    // Défilement vers la gauche
+                    previous.addEventListener('click', () => {
+                        carousel.scrollBy({
+                            left: -carousel.clientWidth * 0.8,
+                            behavior: 'smooth'
+                        });
+                    });
+
+                    // Défilement vers la droite
+                    next.addEventListener('click', () => {
+                        carousel.scrollBy({
+                            left: carousel.clientWidth * 0.8,
+                            behavior: 'smooth'
+                        });
+                    });
+
+                    // Actualiser la progression pendant le défilement
+                    carousel.addEventListener('scroll', updateCarousel);
+
+                    // Actualiser après le chargement des images
+                    updateCarousel();
+
+                    window.addEventListener('resize', updateCarousel);
+
+                    // Faire apparaître le carrousel
+                    carouselContainer.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest'
+                    });
 
                 });
 
@@ -115,4 +184,5 @@
 
         });
     </script>
+
 {% endblock %}

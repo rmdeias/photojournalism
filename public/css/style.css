@@ -1,3 +1,7 @@
+/********************************
+* GLOBAL
+*********************************/
+
 * {
     box-sizing: border-box;
     outline: none;
@@ -6,41 +10,39 @@
 @font-face {
     src: url("../fonts/ClearSans-Thin.ttf");
     font-family: "Clear";
+    font-weight: 300;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: "Clear", "sans-serif";
+    font-family: "Clear", sans-serif;
     text-align: center;
-    margin: auto;
-    background-color: black;
-}
-
-header nav a {
-    text-transform: uppercase;
-    flex-basis: 20%;
-    font-size: 12px;
+    margin: 0;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
 }
 
 h1 {
     font-size: 30px;
-
 }
 
 h2 {
     font-size: 20px;
-
 }
 
 h1, h2 {
     font-weight: normal;
     margin-top: 0;
-    color: white;
+    color: #fff;
 }
 
 a {
     text-decoration: none;
-    color: white;
-
+    color: #fff;
 }
 
 ul {
@@ -49,7 +51,7 @@ ul {
 }
 
 /********************************
-* HEADER PAGE CLIENT
+* HEADER
 *********************************/
 
 .header_pages div div img {
@@ -59,8 +61,21 @@ ul {
 .header_pages nav {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 10px;
     margin-bottom: 30px;
+}
+
+header nav a {
+    flex-basis: 20%;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: opacity 0.3s ease;
+}
+
+header nav a:hover {
+    opacity: 0.55;
 }
 
 .header_pages nav a:nth-child(5) {
@@ -68,23 +83,101 @@ ul {
 }
 
 /********************************
-* Carousel
+* CONTENU GENERAL
 *********************************/
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.container section {
+    margin: 15px;
+}
+
+/********************************
+* CARROUSEL PHOTOGRAPHIQUE
+*********************************/
+
+#carousel-categorie {
+    width: 100%;
+    margin: 20px auto 80px;
+    overflow: hidden;
+}
+
 .carousel {
     display: flex;
-    overflow-x: scroll;
-    margin-bottom: 90px;
+    align-items: center;
+    gap: 18px;
+
+    width: 100%;
+    padding: 15px 30px 30px;
+    margin: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+
+    animation: carouselAppear 0.65s ease both;
 }
 
-.item {
-    height: 387px;
-    margin-left: 5px;
-    margin-bottom: 5px;
-}
-
-.hide {
+.carousel::-webkit-scrollbar {
     display: none;
 }
+
+.carousel li {
+    flex: 0 0 auto;
+    height: min(68vh, 650px);
+
+    scroll-snap-align: center;
+    overflow: hidden;
+}
+
+.carousel .item {
+    display: block;
+
+    height: 100%;
+    width: auto;
+    max-width: 80vw;
+
+    margin: 0;
+
+    object-fit: contain;
+
+    opacity: 0.88;
+
+    transition:
+        transform 0.6s cubic-bezier(.2, .7, .2, 1),
+        opacity 0.4s ease;
+}
+
+.carousel li:hover .item {
+    transform: scale(1.025);
+    opacity: 1;
+}
+
+/* Apparition du carrousel */
+
+@keyframes carouselAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/********************************
+* CAMPAGNES / CATEGORIES
+*********************************/
 
 .menu-categorie article {
     margin-bottom: 30px;
@@ -94,49 +187,119 @@ ul {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     text-transform: uppercase;
+    letter-spacing: 1px;
+
+    font-size: 13px;
 }
 
 .menu-categorie article a img {
+    display: block;
+
     width: 230px;
     margin-bottom: 15px;
+
+    object-fit: cover;
+
+    transition: transform 0.6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.menu-categorie article a:hover img {
+    transform: scale(1.025);
 }
 
 .scale-article {
-    transition: all 0.5s ease 0s;
-    -webkit-transform: scale(1.03); /*/ Safari et Chrome */
-    -moz-transform: scale(1.03); /*Firefox */
-    -ms-transform: scale(1.03); /* Internet Explorer 9 */
-    -o-transform: scale(1.03); /*Opera */
-    transform: scale(1.03);
+    transition: transform 0.5s cubic-bezier(.2, .7, .2, 1);
 }
 
+.scale-article:hover {
+    transform: translateY(-5px);
+}
+
+.container-categorie {
+    padding: 20px;
+}
 
 /********************************
-* RESPONSIVE
+* ELEMENTS GENERAUX
+*********************************/
+
+.hide {
+    display: none;
+}
+
+.contact {
+    display: block;
+}
+
+.contact img {
+    max-width: 100%;
+    height: auto;
+}
+
+.footer_pages {
+    display: block;
+}
+
+/********************************
+* ADMINISTRATION
+*********************************/
+
+.header_admin div {
+    display: flex;
+    flex-direction: column;
+}
+
+.header_admin nav {
+    display: flex;
+    flex-direction: column;
+}
+
+table {
+    display: block;
+}
+
+.messageTable,
+td.titre,
+th.titre {
+    display: none;
+}
+
+form {
+    margin: auto;
+}
+
+form input {
+    max-width: 100%;
+}
+
+::placeholder {
+    color: #808080;
+}
+
+/********************************
+* RESPONSIVE MOBILE
 *********************************/
 
 @media screen and (min-width: 360px) {
+
     .header_pages div div img {
         height: 70px;
     }
 
-    .item {
-        height: 438px;
-    }
 }
 
 @media screen and (min-width: 375px) {
+
     .header_pages div div img {
         height: 70px;
     }
 
-    .item {
-        height: 456px;
-    }
 }
 
 @media screen and (min-width: 411px) {
+
     header nav a {
         font-size: 15px;
     }
@@ -145,16 +308,18 @@ ul {
         height: 90px;
     }
 
-    .item {
-        height: 502px;
-    }
-
     .menu-categorie article a img {
         width: 250px;
     }
+
 }
 
+/********************************
+* TABLETTE
+*********************************/
+
 @media screen and (min-width: 768px) {
+
     header nav a {
         font-size: 15px;
     }
@@ -167,10 +332,6 @@ ul {
         display: block;
     }
 
-    .item {
-        height: 600px;
-    }
-
     .footer_pages {
         display: none;
     }
@@ -179,15 +340,15 @@ ul {
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-start;
-
     }
 
     .menu-categorie article {
-        margin-bottom: 50px;
         flex-basis: 50%;
+        margin-bottom: 50px;
     }
 
-    .menu-categorie article a img, .contact img {
+    .menu-categorie article a img,
+    .contact img {
         width: 300px;
     }
 
@@ -199,7 +360,8 @@ ul {
         display: block;
     }
 
-    /********* ADMIN ***********/
+    /* Administration */
+
     .header_admin div {
         display: flex;
         flex-direction: column;
@@ -214,12 +376,32 @@ ul {
         display: block;
     }
 
-    .messageTable, td.titre, th.titre {
+    .messageTable,
+    td.titre,
+    th.titre {
         display: none;
     }
+
+    /* Carrousel */
+
+    .carousel {
+        gap: 24px;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .carousel li {
+        height: min(75vh, 700px);
+    }
+
 }
 
+/********************************
+* DESKTOP
+*********************************/
+
 @media screen and (min-width: 1024px) {
+
     .header_pages .container {
         padding: 30px;
         display: flex;
@@ -235,13 +417,8 @@ ul {
         height: 75px;
     }
 
-    /********* COMMISSIONED/STILL LIFE/FASHION/PERSONAL ***********/
     .container section {
         margin: 25px;
-    }
-
-    .item {
-        height: 650px;
     }
 
     .menu-categorie article a img {
@@ -252,7 +429,8 @@ ul {
         flex-basis: 33%;
     }
 
-    /********** ADMIN ********/
+    /* Administration */
+
     form {
         margin: auto;
     }
@@ -261,18 +439,20 @@ ul {
         width: 300px;
     }
 
-    ::placeholder {
-        color: rgb(128, 128, 128);
-    }
-
-    th.titre, td.titre {
+    th.titre,
+    td.titre {
         display: block;
     }
 
     td.titre p {
         margin-top: 105px;
     }
+
 }
+
+/********************************
+* GRAND ECRAN
+*********************************/
 
 @media screen and (min-width: 1640px) {
 
@@ -286,10 +466,152 @@ ul {
 
 }
 
+/********************************
+* PETITS ECRANS
+*********************************/
+
+@media screen and (max-width: 767px) {
+
+    #carousel-categorie {
+        margin-top: 10px;
+        margin-bottom: 50px;
+    }
+
+    .carousel {
+        gap: 12px;
+        padding: 10px 15px 20px;
+    }
+
+    .carousel li {
+        height: 65vh;
+        max-height: 520px;
+    }
+
+    .carousel .item {
+        max-width: 88vw;
+    }
+
+}
+
+/********************************
+* ACCESSIBILITE
+*********************************/
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .carousel,
+    .carousel .item,
+    .scale-article,
+    .menu-categorie article a img {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+/********************************
+* FOOTER
+*********************************/
+
 @media screen and (min-height: 740px) {
+
     footer {
-        bottom: -10;
+        bottom: -10px;
         position: absolute;
         width: 100%;
+    }
+
+}
+
+/********************************
+* CAROUSEL NAVIGATION
+*********************************/
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 25px;
+}
+
+/* Flèches */
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+
+    background: rgba(0,0,0,0.55);
+    color: white;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.carousel-arrow:hover {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+/* Barre de progression */
+
+.carousel-progress {
+    width: 180px;
+    height: 2px;
+
+    margin: 15px auto 0;
+
+    background: rgba(255,255,255,0.2);
+    overflow: hidden;
+}
+
+.carousel-progress-bar {
+    width: 0;
+    height: 100%;
+
+    background: white;
+
+    transition: width 0.2s ease;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 767px) {
+    .carousel-arrow {
+        display: none;
+    }
+
+    .carousel-progress {
+        width: 120px;
     }
 }
