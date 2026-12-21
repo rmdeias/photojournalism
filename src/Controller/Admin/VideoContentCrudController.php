@@ -7,6 +7,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 
 class VideoContentCrudController extends AbstractCrudController
 {
@@ -17,12 +18,23 @@ class VideoContentCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        yield TextField::new('title', 'Titre')
+            ->setColumns(12);
+
         yield TextEditorField::new('description', 'Description')
             ->setColumns(12)
             ->setRequired(false);
 
-        yield TextField::new('iframe', 'URL ou code iframe')
+        yield ChoiceField::new('type', 'Plateforme')
+            ->setChoices([
+                'YouTube' => 'youtube',
+                'Instagram' => 'instagram',
+            ])
+            ->renderExpanded(false)
+            ->setColumns(6);
+
+        yield TextareaField::new('iframe', 'Code iframe')
             ->setColumns(12)
-            ->setHelp('Collez ici le code iframe ou l’URL d’intégration de votre vidéo.');
+            ->setHelp('Collez ici le code iframe fourni par YouTube ou Instagram.');
     }
 }

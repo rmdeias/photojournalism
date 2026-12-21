@@ -229,54 +229,6 @@ header nav a:hover {
     display: none;
 }
 
-.contact {
-    display: block;
-}
-
-.contact img {
-    max-width: 100%;
-    height: auto;
-}
-
-.footer_pages {
-    display: block;
-}
-
-/********************************
-* ADMINISTRATION
-*********************************/
-
-.header_admin div {
-    display: flex;
-    flex-direction: column;
-}
-
-.header_admin nav {
-    display: flex;
-    flex-direction: column;
-}
-
-table {
-    display: block;
-}
-
-.messageTable,
-td.titre,
-th.titre {
-    display: none;
-}
-
-form {
-    margin: auto;
-}
-
-form input {
-    max-width: 100%;
-}
-
-::placeholder {
-    color: #808080;
-}
 
 /********************************
 * RESPONSIVE MOBILE
@@ -332,10 +284,6 @@ form input {
         display: block;
     }
 
-    .footer_pages {
-        display: none;
-    }
-
     .menu-categorie .container-categorie {
         display: flex;
         flex-wrap: wrap;
@@ -358,28 +306,6 @@ form input {
 
     .contact {
         display: block;
-    }
-
-    /* Administration */
-
-    .header_admin div {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .header_admin nav {
-        display: flex;
-        flex-direction: row;
-    }
-
-    table {
-        display: block;
-    }
-
-    .messageTable,
-    td.titre,
-    th.titre {
-        display: none;
     }
 
     /* Carrousel */
@@ -429,24 +355,6 @@ form input {
         flex-basis: 33%;
     }
 
-    /* Administration */
-
-    form {
-        margin: auto;
-    }
-
-    form input {
-        width: 300px;
-    }
-
-    th.titre,
-    td.titre {
-        display: block;
-    }
-
-    td.titre p {
-        margin-top: 105px;
-    }
 
 }
 
@@ -509,20 +417,6 @@ form input {
     .menu-categorie article a img {
         animation: none;
         transition: none;
-    }
-
-}
-
-/********************************
-* FOOTER
-*********************************/
-
-@media screen and (min-height: 740px) {
-
-    footer {
-        bottom: -10px;
-        position: absolute;
-        width: 100%;
     }
 
 }

@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Videos - Inès Rouaz{% endblock %}
+
+{% block description %}
+    Video documentaries, reports and visual stories by Inès Rouaz.
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/video.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="video-page">
+
+        <header class="video-header">
+            <span class="video-eyebrow">INÈS ROUAZ — VIDEO WORK</span>
+        </header>
+
+        {% if videos is not empty %}
+            <section class="video-grid">
+                {% for video in videos %}
+                    <article class="video-card">
+
+                        <div class="video-frame">
+                            {{ video.iframe|raw }}
+                        </div>
+
+                        <div class="video-info">
+
+                            <h2>{{ video.title }}</h2>
+
+                            {% if video.description %}
+                                <div class="video-description">
+                                    {{ video.description|raw }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <p class="video-empty">No videos available yet.</p>
+        {% endif %}
+
+    </main>
+{% endblock %}
