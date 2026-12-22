@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - Inès Rouaz{% endblock %}
+
+{% block description %}
+    Get in touch with Inès Rouaz for collaborations, assignments and enquiries.
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="contact-page">
+
+        <header class="contact-header">
+            <span class="contact-eyebrow">INÈS ROUAZ — CONTACT</span>
+
+            <h1>GET IN<br>TOUCH<span>.</span></h1>
+
+            <p>
+                For collaborations, commissions, projects or any other enquiry,
+                feel free to get in touch.
+            </p>
+        </header>
+
+        <section class="contact-content">
+
+            <div class="contact-information">
+                <span class="contact-label">LET'S TALK</span>
+
+                <h2>Have a project<br>in mind?</h2>
+
+                <p>
+                    I'd be happy to hear from you and discuss
+                    your ideas or upcoming projects.
+                </p>
+            </div>
+
+            <div class="contact-form-container">
+
+                {% for message in app.flashes('success') %}
+                    <div class="contact-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                {% for message in app.flashes('error') %}
+                    <div class="contact-error">{{ message }}</div>
+                {% endfor %}
+
+                {{ form_start(form, {
+                    attr: { class: 'contact-form' }
+                }) }}
+
+                <div class="contact-form-row">
+                    <div class="contact-field">
+                        {{ form_label(form.name) }}
+                        {{ form_widget(form.name) }}
+                        {{ form_errors(form.name) }}
+                    </div>
+
+                    <div class="contact-field">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                </div>
+
+                <div class="contact-field">
+                    {{ form_label(form.subject) }}
+                    {{ form_widget(form.subject) }}
+                    {{ form_errors(form.subject) }}
+                </div>
+
+                <div class="contact-field">
+                    {{ form_label(form.message) }}
+                    {{ form_widget(form.message) }}
+                    {{ form_errors(form.message) }}
+                </div>
+
+                <div class="contact-submit">
+                    {{ form_widget(form.submit, {
+                        attr: { class: 'contact-submit-button' }
+                    }) }}
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+
+        </section>
+
+    </main>
+{% endblock %}

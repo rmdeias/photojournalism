@@ -12,6 +12,21 @@ services:
       database:
         condition: service_healthy
 
+  worker:
+    build: ./docker/php
+    user: "${UID:-1000}:${GID:-1000}"
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: php bin/console messenger:consume async --time-limit=3600 --memory-limit=128M
+    volumes:
+      - ./:/var/www/html
+    environment:
+      DATABASE_URL: "mysql://app:app@database:3306/app?serverVersion=8.4.0&charset=utf8mb4"
+      APP_ENV: prod
+    depends_on:
+      database:
+        condition: service_healthy
+
   nginx:
     image: nginx:1.28-alpine
     ports:
