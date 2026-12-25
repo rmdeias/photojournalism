@@ -1,3 +1,7 @@
+.home-header {
+padding-top: 100px;
+}
+
 /********************************
 * CARROUSEL PHOTOGRAPHIQUE
 *********************************/
@@ -35,7 +39,7 @@
 
 .carousel li {
     flex: 0 0 auto;
-    height: min(68vh, 650px);
+    height: min(85vh, 650px);
 
     scroll-snap-align: center;
     overflow: hidden;
@@ -172,7 +176,6 @@
         padding: 40px;
     }
 
-
     /* Carrousel */
     .carousel {
         gap: 24px;
@@ -181,7 +184,7 @@
     }
 
     .carousel li {
-        height: min(75vh, 700px);
+        height: min(85vh, 700px);
     }
 
 }
@@ -236,7 +239,7 @@
     }
 
     .carousel li {
-        height: 65vh;
+        height: 90vh;
         max-height: 520px;
     }
 

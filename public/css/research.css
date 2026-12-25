@@ -1,6 +1,11 @@
 /********************************
     GRILLE DES PUBLICATIONS
 *********************************/
+.research-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 100px 5%;
+}
 
 .research-grid {
     display: grid;

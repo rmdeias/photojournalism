@@ -6,7 +6,11 @@
 
 {% block body %}
 
-    <main>
+    <div class="home-header">
+        <span class="eyebrow">INÈS ROUAZ — JOURNALISM AND REPORTING</span>
+    </div>
+
+    <div>
         <div class="container">
 
             {# Zone dans laquelle le carrousel sera injecté #}
@@ -41,7 +45,7 @@
             </section>
 
         </div>
-    </main>
+    </div>
 
     {# Modèles des carrousels : un par campagne #}
     {% for campaign in campaigns %}

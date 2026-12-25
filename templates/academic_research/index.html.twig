@@ -13,12 +13,10 @@
 
 {% block body %}
 
-    <section class="research-page">
+    <div class="research-page">
 
-        <header class="research-intro">
-            <span class="research-eyebrow">PUBLICATIONS & DOCUMENTATION</span>
-
-            <h1>Academic Research</h1>
+        <div class="research-intro">
+            <span class="eyebrow">INÈS ROUAZ — PUBLICATIONS & DOCUMENTATION</span>
 
             <p>
                 A collection of research projects, publications and documentary
@@ -29,7 +27,7 @@
                 <span>{{ researches|length }}</span>
                 <span>PUBLICATIONS</span>
             </div>
-        </header>
+        </div>
 
         <section class="research-content">
 
@@ -81,45 +79,44 @@
 
             {% endif %}
 
+
         </section>
 
-    </section>
+        {# MODALE PDF.JS #}
+        <div id="pdf-modal" class="pdf-modal" aria-hidden="true">
 
-    {# MODALE PDF.JS #}
-    <div id="pdf-modal" class="pdf-modal" aria-hidden="true">
+            <div class="pdf-modal-overlay"></div>
 
-        <div class="pdf-modal-overlay"></div>
+            <div
+                class="pdf-modal-content"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Lecture du document PDF"
+            >
 
-        <div
-            class="pdf-modal-content"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Lecture du document PDF"
-        >
+                <div class="pdf-modal-header">
 
-            <div class="pdf-modal-header">
+                    <span id="pdf-modal-title">Document</span>
 
-                <span id="pdf-modal-title">Document</span>
+                    <button
+                        type="button"
+                        id="pdf-modal-close"
+                        class="pdf-modal-close"
+                        aria-label="Fermer le document"
+                    >
+                        &times;
+                    </button>
 
-                <button
-                    type="button"
-                    id="pdf-modal-close"
-                    class="pdf-modal-close"
-                    aria-label="Fermer le document"
-                >
-                    &times;
-                </button>
+                </div>
 
-            </div>
+                {# BARRE D'OUTILS #}
+                <div class="pdf-toolbar">
 
-            {# BARRE D'OUTILS #}
-            <div class="pdf-toolbar">
+                    <button type="button" id="pdf-prev" aria-label="Page précédente">
+                        &lsaquo;
+                    </button>
 
-                <button type="button" id="pdf-prev" aria-label="Page précédente">
-                    &lsaquo;
-                </button>
-
-                <span>
+                    <span>
                     Page
                     <input
                         type="number"
@@ -131,41 +128,41 @@
                     <span id="pdf-page-count">0</span>
                 </span>
 
-                <button type="button" id="pdf-next" aria-label="Page suivante">
-                    &rsaquo;
-                </button>
-
-                <div class="pdf-zoom">
-
-                    <button type="button" id="pdf-zoom-out" aria-label="Dézoomer">
-                        −
+                    <button type="button" id="pdf-next" aria-label="Page suivante">
+                        &rsaquo;
                     </button>
 
-                    <span id="pdf-zoom-value">100%</span>
+                    <div class="pdf-zoom">
 
-                    <button type="button" id="pdf-zoom-in" aria-label="Zoomer">
-                        +
-                    </button>
+                        <button type="button" id="pdf-zoom-out" aria-label="Dézoomer">
+                            −
+                        </button>
+
+                        <span id="pdf-zoom-value">100%</span>
+
+                        <button type="button" id="pdf-zoom-in" aria-label="Zoomer">
+                            +
+                        </button>
+
+                    </div>
 
                 </div>
 
-            </div>
+                {# CONTENEUR DU DOCUMENT #}
+                <div id="pdf-container" class="pdf-container">
 
-            {# CONTENEUR DU DOCUMENT #}
-            <div id="pdf-container" class="pdf-container">
+                    <div id="pdf-loading">
+                        Chargement du document...
+                    </div>
 
-                <div id="pdf-loading">
-                    Chargement du document...
+                    <canvas id="pdf-canvas"></canvas>
+
                 </div>
-
-                <canvas id="pdf-canvas"></canvas>
 
             </div>
 
         </div>
-
     </div>
-
 {% endblock %}
 
 {% block javascripts %}
