@@ -23,30 +23,56 @@
 <body>
 
 <header class="header_pages">
-    <div class="container">
+    <div class="header-inner">
 
         {# LOGO #}
-        <div>
-            <a href="{{ path('app_home') }}" title="Home">
-                <img
-                    class="lien"
-                    src="{{ asset('images/logo.png') }}"
-                    alt="Logo Inès Rouaz"
-                >
-            </a>
-        </div>
+        <a href="{{ path('app_home') }}" class="header-logo" title="Home">
+            <img
+                src="{{ asset('images/logo.png') }}"
+                alt="Inès Rouaz"
+            >
+        </a>
+
+        {# BOUTON MENU MOBILE #}
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="main-navigation"
+        >
+            <span></span>
+            <span></span>
+        </button>
 
         {# NAVIGATION #}
-        <nav>
-            <a href="{{ path('app_home') }}" class="lien">Journalism & Reporting</a>
+        <nav class="main-navigation" id="main-navigation">
 
-            <a href="{{ path('app_research') }}" class="lien">Academic Research</a>
+            <a href="{{ path('app_home') }}"
+               class="{{ app.request.attributes.get('_route') == 'app_home' ? 'active' : '' }}">
+                Journalism & Reporting
+            </a>
 
-            <a href="{{ path('app_videos') }}" class="lien">Documentary Work</a>
+            <a href="{{ path('app_research') }}"
+               class="{{ app.request.attributes.get('_route') == 'app_research' ? 'active' : '' }}">
+                Academic Research
+            </a>
 
-            <a href="{{ path('app_archives') }}" class="lien">Archives</a>
+            <a href="{{ path('app_videos') }}"
+               class="{{ app.request.attributes.get('_route') == 'app_videos' ? 'active' : '' }}">
+                Documentary Work
+            </a>
 
-            <a href="{{ path('app_contact') }}" class="lien">Contact</a>
+            <a href="{{ path('app_archives') }}"
+               class="{{ app.request.attributes.get('_route') == 'app_archives' ? 'active' : '' }}">
+                Archives
+            </a>
+
+            <a href="{{ path('app_contact') }}"
+               class="{{ app.request.attributes.get('_route') == 'app_contact' ? 'active' : '' }}">
+                Contact
+            </a>
+
         </nav>
 
     </div>

@@ -51,35 +51,233 @@ ul {
 }
 
 /********************************
-* HEADER
+* HEADER & NAVIGATION
 *********************************/
 
-.header_pages div div img {
-    height: 48px;
+.header_pages {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    background: #000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.header_pages nav {
+.header-inner {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100px;
+    margin: 0 auto;
+    padding: 20px 5%;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 10px;
-    margin-bottom: 30px;
+    justify-content: space-between;
 }
 
-header nav a {
-    flex-basis: 20%;
+/* LOGO */
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-logo img {
+    display: block;
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* NAVIGATION DESKTOP */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(20px, 3vw, 45px);
+}
+
+.main-navigation a {
+    position: relative;
+    padding: 8px 0;
+
+    color: rgba(255, 255, 255, 0.65);
     font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: opacity 0.3s ease;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
 }
 
-header nav a:hover {
-    opacity: 0.55;
+.main-navigation a:hover,
+.main-navigation a.active {
+    color: #fff;
 }
 
-.header_pages nav a:nth-child(5) {
+/* SOULIGNEMENT DU LIEN ACTIF */
+
+.main-navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 1px;
+    background: #fff;
+
+    transition: width 0.3s ease;
+}
+
+.main-navigation a:hover::after,
+.main-navigation a.active::after {
+    width: 100%;
+}
+
+/* BOUTON HAMBURGER */
+
+.menu-toggle {
     display: none;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    cursor: pointer;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 1px;
+    background: #fff;
+    transition: transform 0.3s ease;
+}
+
+/* ANIMATION HAMBURGER */
+
+.menu-toggle.is-open span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+
+.eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/********************************
+* RESPONSIVE MOBILE
+*********************************/
+
+@media screen and (max-width: 900px) {
+
+    .header-inner {
+        min-height: 85px;
+        padding: 15px 25px;
+    }
+
+    .header-logo img {
+        height: 48px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 0 25px;
+        background: #000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+
+        transition: max-height 0.4s ease,
+        padding 0.4s ease,
+        visibility 0.4s ease;
+    }
+
+    .main-navigation.is-open {
+        max-height: 400px;
+        padding: 15px 25px 25px;
+        visibility: visible;
+    }
+
+    .main-navigation a {
+        display: block;
+        padding: 17px 0;
+        font-size: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .main-navigation a:last-child {
+        border-bottom: none;
+    }
+
+    .main-navigation a::after {
+        display: none;
+    }
+}
+
+
+/********************************
+* PETITS ECRANS
+*********************************/
+
+@media screen and (max-width: 400px) {
+
+    .header-inner {
+        padding: 15px 18px;
+    }
+
+    .header-logo img {
+        height: 42px;
+    }
+
+}
+
+
+/********************************
+* ACCESSIBILITE
+*********************************/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .main-navigation,
+    .main-navigation a,
+    .main-navigation a::after,
+    .menu-toggle span {
+        transition: none;
+    }
+
 }
 
 /********************************
@@ -105,82 +303,10 @@ header nav a:hover {
 
 
 /********************************
-* RESPONSIVE MOBILE
-*********************************/
-
-@media screen and (min-width: 360px) {
-
-    .header_pages div div img {
-        height: 70px;
-    }
-
-}
-
-@media screen and (min-width: 375px) {
-
-    .header_pages div div img {
-        height: 70px;
-    }
-
-}
-
-@media screen and (min-width: 411px) {
-
-    header nav a {
-        font-size: 15px;
-    }
-
-    .header_pages div div img {
-        height: 90px;
-    }
-
-
-}
-
-/********************************
-* TABLETTE
-*********************************/
-
-@media screen and (min-width: 768px) {
-
-    header nav a {
-        font-size: 15px;
-    }
-
-    .header_pages div div img {
-        height: 110px;
-    }
-
-    .header_pages nav a:nth-child(5) {
-        display: block;
-    }
-
-    .container-categorie {
-        padding: 40px;
-    }
-
-}
-
-/********************************
 * DESKTOP
 *********************************/
 
 @media screen and (min-width: 1024px) {
-
-    .header_pages .container {
-        padding: 30px;
-        display: flex;
-        justify-content: space-between;
-    }
-
-    .header_pages nav {
-        flex-basis: 50%;
-        margin-top: 40px;
-    }
-
-    .header_pages div div img {
-        height: 75px;
-    }
 
     .container section {
         margin: 25px;
