@@ -51,6 +51,17 @@ ul {
 }
 
 /********************************
+* PROTECTION DES IMAGES
+*********************************/
+
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/********************************
 * HEADER & NAVIGATION
 *********************************/
 
